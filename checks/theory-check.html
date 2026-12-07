@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  theory-check.html — a self-check page for the music-theory "brain" (js/theory.js).
+  Open it in a browser: it compares what the site works out against keys worked
+  out by hand, and shows a green "OK" or a red "FAIL" for each one.
+  It is not part of the lessons; it is for checking the maths after any change.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theory check – Guitar Scale and Chord Lessons</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; color: #2b231d; background: #fbf8f4; }
+    h1 { color: #7a4a26; font-size: 1.4rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 1000px; background: #fff; }
+    td, th { border-bottom: 1px solid #e8ddd0; padding: 6px 8px; text-align: left; font-size: 0.95rem; }
+    .ok { color: #2b7a3d; font-weight: 700; }
+    .fail { color: #c92a2a; font-weight: 700; }
+    #summary { font-size: 1.1rem; font-weight: 700; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>Theory check: the site's answers vs. keys worked out by hand</h1>
+  <p id="summary"></p>
+  <table>
+    <thead><tr><th>Result</th><th>What is checked</th><th>Site's answer</th><th>Hand-worked answer</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script src="../js/theory.js"></script>
+  <script>
+    // Turn "F#" or "Bb" into the { letter, acc } form theory.js uses.
+    var L = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+    function n(s) { var acc = s.length > 1 ? (s[1] === '#' ? 1 : -1) * (s.length - 1) : 0; return { letter: L[s[0]], acc: acc }; }
+    function sc(r, m) { return GL.buildScale(n(r), m); }
+    function names(s) { return s.notes.map(GL.noteNameAscii).join(' '); }
+    function chords(s, sev) { return GL.scaleChords(s, sev).map(function (c) { return c.nameAscii; }).join(' '); }
+    function numerals(s) { return GL.scaleChords(s).map(function (c) { return c.numeral; }).join(' '); }
+
+    var fails = 0, total = 0;
+    function check(label, got, want) {
+      total++;
+      var ok = String(got) === String(want);
+      if (!ok) fails++;
+      document.getElementById('rows').insertAdjacentHTML('beforeend',
+        '<tr><td class="' + (ok ? 'ok">OK' : 'fail">FAIL') + '</td><td>' + label + '</td><td>' + got + '</td><td>' + want + '</td></tr>');
+    }
+
+    // Modes: 0 Ionian, 1 Dorian, 2 Phrygian, 3 Lydian, 4 Mixolydian, 5 Aeolian, 6 Locrian
+    check('C Ionian notes', names(sc('C', 0)), 'C D E F G A B');
+    check('C Ionian chords', chords(sc('C', 0)), 'C Dm Em F G Am Bdim');
+    check('C Ionian 7th chords', chords(sc('C', 0), true), 'Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 Bm7b5');
+    check('C Ionian chord numerals', numerals(sc('C', 0)), 'I ii iii IV V vi vii°');
+    check('D Dorian notes', names(sc('D', 1)), 'D E F G A B C');
+    check('Dorian steps', GL.stepLetters(1).join(' '), 'W H W W W H W');
+    check('Dorian scale numbers', GL.degreeLabels(1).join(' '), '1 2 ♭3 4 5 6 ♭7');
+    check('D Dorian chord numerals', numerals(sc('D', 1)), 'i ii ♭III IV v vi° ♭VII');
+    check('E Phrygian notes', names(sc('E', 2)), 'E F G A B C D');
+    check('Phrygian scale numbers', GL.degreeLabels(2).join(' '), '1 ♭2 ♭3 4 5 ♭6 ♭7');
+    check('F Lydian notes', names(sc('F', 3)), 'F G A B C D E');
+    check('Lydian scale numbers', GL.degreeLabels(3).join(' '), '1 2 3 ♯4 5 6 7');
+    check('G Mixolydian notes', names(sc('G', 4)), 'G A B C D E F');
+    check('G Mixolydian chords', chords(sc('G', 4)), 'G Am Bdim C Dm Em F');
+    check('A Aeolian notes', names(sc('A', 5)), 'A B C D E F G');
+    check('A Aeolian chords', chords(sc('A', 5)), 'Am Bdim C Dm Em F G');
+    check('Locrian scale numbers', GL.degreeLabels(6).join(' '), '1 ♭2 ♭3 4 ♭5 ♭6 ♭7');
+    check('B Locrian 7th chords', chords(sc('B', 6), true), 'Bm7b5 Cmaj7 Dm7 Em7 Fmaj7 G7 Am7');
+    check('E♭ Ionian notes', names(sc('Eb', 0)), 'Eb F G Ab Bb C D');
+    check('F♯ Dorian notes', names(sc('F#', 1)), 'F# G# A B C# D# E');
+    check('B♭ Mixolydian notes', names(sc('Bb', 4)), 'Bb C D Eb F G Ab');
+    check('C♯ Aeolian notes', names(sc('C#', 5)), 'C# D# E F# G# A B');
+    check('G Aeolian chords', chords(sc('G', 5)), 'Gm Adim Bb Cm Dm Eb F');
+    check('A♭ Lydian notes', names(sc('Ab', 3)), 'Ab Bb C D Eb F G');
+    check('C♭ Ionian (7 flats, no doubles)', names(sc('Cb', 0)) + ' / doubles: ' + sc('Cb', 0).hasDouble, 'Cb Db Eb Fb Gb Ab Bb / doubles: false');
+    check('D♯ Ionian needs doubles', sc('D#', 0).hasDouble, true);
+    check('D♯ Ionian easier key', GL.noteNameAscii(GL.findEasierKey(n('D#'), 0)), 'Eb');
+    check('F♭ Ionian easier key', GL.noteNameAscii(GL.findEasierKey(n('Fb'), 0)), 'E');
+    check('G♭ Locrian easier key', GL.noteNameAscii(GL.findEasierKey(n('Gb'), 6)), 'F#');
+    check('D Dorian parent major', GL.noteNameAscii(GL.parentMajor(n('D'), 1)), 'C');
+    check('F♯ Phrygian parent major', GL.noteNameAscii(GL.parentMajor(n('F#'), 2)), 'D');
+    check('B♭ Lydian parent major', GL.noteNameAscii(GL.parentMajor(n('Bb'), 3)), 'F');
+    check('E Locrian parent major', GL.noteNameAscii(GL.parentMajor(n('E'), 6)), 'F');
+
+    // Every one of the 147 choices (7 modes × 7 letters × 3 accidentals) must follow its step pattern,
+    // and every awkward key must have an easier key to offer.
+    var badSteps = 0, noEasier = 0;
+    for (var m = 0; m < 7; m++) for (var l in L) for (var a = -1; a <= 1; a++) {
+      var s = GL.buildScale({ letter: L[l], acc: a }, m), steps = GL.modeSteps(m);
+      for (var k = 0; k < 7; k++) {
+        var gap = (GL.pitchOf(s.notes[(k + 1) % 7]) - GL.pitchOf(s.notes[k]) + 12) % 12;
+        if (gap !== steps[k]) badSteps++;
+      }
+      if (s.hasDouble && !GL.findEasierKey(s.root, m)) noEasier++;
+    }
+    check('All 147 keys follow their step pattern (problems found)', badSteps, 0);
+    check('Every awkward key has an easier key to offer (missing)', noEasier, 0);
+
+    document.getElementById('summary').innerHTML = fails
+      ? '<span class="fail">' + fails + ' of ' + total + ' checks FAILED</span>'
+      : '<span class="ok">All ' + total + ' checks passed</span>';
+  </script>
+</body>
+</html>

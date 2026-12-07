@@ -1,4 +1,4 @@
-# Guitar Lessons
+# Guitar Scale and Chord Lessons
 
 A free website that teaches guitar scales and chord theory for any key in any of
 the 7 musical modes. It shows each scale:
@@ -10,7 +10,10 @@ the 7 musical modes. It shows each scale:
 It also lets students play along with a metronome, learn the chords in the key,
 and test themselves.
 
-**Status:** planning. The full plan is in [PLAN.md](PLAN.md).
+**Status:** being built in stages (Stage A: set up and Tab 1). The full plan is in [PLAN.md](PLAN.md).
 
 When it is finished, the site will be at
 `https://gwissler.github.io/GuitarLessons/`.
+
+**To try it on your computer:** download the files (green **Code** button, then
+**Download ZIP**), unzip them, and double-click `index.html`.
