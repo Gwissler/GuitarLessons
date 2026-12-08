@@ -354,3 +354,42 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--wood-light)
   .prog-row { grid-template-columns: 1fr auto; }
   .prog-chords { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ================= Stage E: Tab 4 tests ================= */
+
+.test-scale { font-size: 1.15rem; margin: 0 0 6px; }
+.test-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 12px 0; }
+.test-steps li {
+  padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+  font-size: 0.85rem; color: var(--muted);
+}
+.test-steps li.done { background: var(--wood-pale); color: var(--wood); }
+.test-steps li.current { background: var(--wood); border-color: var(--wood); color: #fff; font-weight: 600; }
+.test-box h3 { font-size: 1.15rem; }
+.test-sub { color: var(--wood); margin: 20px 0 4px; }
+
+.howto { background: var(--wood-pale); border-radius: 8px; padding: 8px 14px; margin: 8px 0 12px; font-size: 0.92rem; }
+.howto summary { cursor: pointer; font-weight: 600; color: var(--wood); }
+.howto ul { margin: 6px 0 2px; padding-left: 20px; }
+.howto code { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.95em; }
+
+input.answer { min-width: 0; padding: 6px 8px; text-align: center; font-weight: 600; }
+input.answer.right { border-color: #2b8a3e; background: #ebfbee; }
+/* Red is used here only to show wrong answers. */
+input.answer.wrong { border: 2px solid #c92a2a; background: #fff0f0; }
+
+.formula-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+.pattern-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.pattern-cell { display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+.chord-test { display: grid; gap: 6px; margin-top: 8px; overflow-x: auto; }
+.ct-head, .ct-row { display: grid; grid-template-columns: 1.6em 6.4em repeat(4, 4.4em); gap: 6px; align-items: center; }
+.ct-head span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.ct-num { font-weight: 700; color: var(--wood); text-align: center; }
+
+.test-msg { font-weight: 600; min-height: 1.4em; margin: 14px 0 6px; }
+.test-msg.good, .good { color: #2b8a3e; }
+.test-msg.bad, .bad { color: #c92a2a; }
+.hint-line { color: var(--wood); font-size: 0.92rem; }
+.summary-score { font-size: 2rem; font-weight: 700; color: var(--wood-dark); margin: 4px 0; }
+.summary-score span { font-size: 1rem; font-weight: 400; color: var(--muted); }

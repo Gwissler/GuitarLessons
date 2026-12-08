@@ -6,7 +6,8 @@
  *   - the steps between the notes (W = whole step, H = half step),
  *   - the scale-degree numbers (1, 2, ♭3 ...),
  *   - the chords built on each note (3-note chords and 7th chords),
- *   - an easier key to suggest when a key would need double sharps/flats.
+ *   - an easier key to suggest when a key would need double sharps/flats,
+ *   - reading typed answers for the tests (note names, chord names, W/H steps).
  *
  * Nothing in this file draws on the page; the tab files call these functions.
  *
@@ -319,6 +320,108 @@ window.GL = GL;
       });
     }
     return chords;
+  };
+
+  /* ------------------------------------------------------------------
+   * Reading typed answers (used by the Test yourself tab)
+   * ------------------------------------------------------------------ */
+
+  // Turn typed accidentals into a number: # = +1, b = -1, x or ## = +2, bb = -2.
+  function readAccidentals(text) {
+    var acc = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ch === '#' || ch === '♯') acc += 1;
+      else if (ch === 'b' || ch === '♭') acc -= 1;
+      else if (ch === 'x' || ch === '𝄪') acc += 2;
+      else if (ch === '𝄫') acc -= 2;
+      else if (ch === '♮') acc += 0;
+      else return null;
+    }
+    return Math.abs(acc) <= 2 ? acc : null;
+  }
+
+  /*
+   * A typed note name -> { letter, acc }, or null if it can't be read.
+   * Accepts: "F#", "f#", "Bb", "bb" (B flat), "F sharp", "B flat", "C" ...
+   */
+  GL.parseNote = function (text) {
+    var t = String(text || '').trim().toLowerCase()
+      .replace(/sharp/g, '#').replace(/flat/g, 'b').replace(/natural/g, '').replace(/[\s-]+/g, '');
+    var m = /^([a-g])(.*)$/.exec(t);
+    if (!m) return null;
+    var acc = readAccidentals(m[2]);
+    if (acc === null) return null;
+    return { letter: 'cdefgab'.indexOf(m[1]), acc: acc };
+  };
+
+  // Chord-type endings, e.g. "m" -> minor. Upper-case M means major, so these are checked as typed first.
+  var SUFFIX_EXACT = { 'M': 'maj', 'Maj': 'maj', 'M7': 'maj7', 'Maj7': 'maj7' };
+  var SUFFIX = {
+    '': 'maj', 'maj': 'maj', 'major': 'maj',
+    'm': 'min', 'min': 'min', 'minor': 'min', '-': 'min',
+    'dim': 'dim', '°': 'dim', 'o': 'dim', 'diminished': 'dim',
+    'aug': 'aug', '+': 'aug', 'augmented': 'aug',
+    'maj7': 'maj7', 'major7': 'maj7', 'δ': 'maj7', 'δ7': 'maj7', 'Δ': 'maj7', 'Δ7': 'maj7',
+    '7': 'dom7', 'dom7': 'dom7', 'dominant7': 'dom7',
+    'm7': 'min7', 'min7': 'min7', 'minor7': 'min7', '-7': 'min7',
+    'm7b5': 'm7b5', 'm7♭5': 'm7b5', 'ø': 'm7b5', 'ø7': 'm7b5', 'min7b5': 'm7b5', '-7b5': 'm7b5', 'halfdim': 'm7b5', 'halfdiminished': 'm7b5',
+    'dim7': 'dim7', '°7': 'dim7', 'o7': 'dim7',
+    'mmaj7': 'mMaj7', 'm(maj7)': 'mMaj7', 'minmaj7': 'mMaj7'
+  };
+  function readSuffix(text, allowEmpty) {
+    var t = text.replace(/\s+/g, '');
+    if (!t && !allowEmpty) return null;
+    if (SUFFIX_EXACT[t]) return SUFFIX_EXACT[t];
+    var q = SUFFIX[t.toLowerCase()];
+    return q || null;
+  }
+
+  /*
+   * A typed chord name -> { root: {letter, acc}, quality }, or null.
+   * Accepts: "C", "Cm", "Cdim", "C7", "Cmaj7", "Cm7", "Cm7b5", "F#m", "Bbmaj7" ...
+   */
+  GL.parseChordName = function (text) {
+    var t = String(text || '').trim().replace(/\s+/g, '');
+    var m = /^([A-Ga-g])([#♯b♭x]*)(.*)$/.exec(t);
+    if (!m) return null;
+    var acc = readAccidentals(m[2]);
+    if (acc === null) return null;
+    var quality = readSuffix(m[3], true);
+    if (!quality) return null;
+    return { root: { letter: 'CDEFGAB'.indexOf(m[1].toUpperCase()), acc: acc }, quality: quality };
+  };
+
+  /*
+   * A typed chord type for the chord-pattern test -> quality, or null.
+   * Accepts the chord endings (M, m, dim, maj7, 7, m7, m7b5), the words (major, minor ...)
+   * or Roman numerals (I, ii, vii°, V7, ii7, viiø7 ...).
+   */
+  GL.parseQuality = function (text) {
+    var t = String(text || '').trim().replace(/\s+/g, '');
+    if (!t) return null;
+    var q = readSuffix(t, false);
+    if (q) return q;
+    var m = /^[b♭#♯]?(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)(.*)$/.exec(t);
+    if (!m) return null;
+    var upper = m[1] === m[1].toUpperCase();
+    var rest = m[2].toLowerCase();
+    if (rest === '') return upper ? 'maj' : 'min';
+    if (rest === '°' || rest === 'o' || rest === 'dim') return 'dim';
+    if (rest === '+' || rest === 'aug') return 'aug';
+    if (rest === '7') return upper ? 'dom7' : 'min7';
+    if (rest === 'maj7' || rest === 'δ7' || rest === 'm7' && upper) return 'maj7';
+    if (rest === 'ø' || rest === 'ø7' || rest === 'm7b5' || rest === 'm7♭5') return 'm7b5';
+    if (rest === '°7' || rest === 'o7' || rest === 'dim7') return 'dim7';
+    return null;
+  };
+
+  // A typed step -> 2 (whole) or 1 (half), or null. Accepts W, H, whole, half.
+  GL.parseStep = function (text) {
+    var t = String(text || '').trim().toLowerCase();
+    if (t === 'w' || t === 'whole' || t === 'whole step') return 2;
+    if (t === 'h' || t === 'half' || t === 'half step') return 1;
+    return null;
   };
 
   /*

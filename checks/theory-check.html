@@ -2,7 +2,7 @@
 <!--
   theory-check.html — a self-check page for the music theory (js/theory.js),
   the fretboard positions (js/fretboard.js) and the sheet-music pitches (js/staff.js) the Tab 2 shapes (js/positions.js)
-  and the Tab 3 chord shapes (js/chord-shapes.js).
+  the Tab 3 chord shapes (js/chord-shapes.js) and how typed test answers are read.
   Open it in a browser: it compares what the site works out against keys worked
   out by hand, and shows a green "OK" or a red "FAIL" for each one.
   It is not part of the lessons; it is for checking the maths after any change.
@@ -149,6 +149,16 @@
       });
     }
     check('Every chord in every key has full shapes, triads and both inversions', allRight, true);
+
+    // Tab 4: reading typed answers.
+    function pn(t) { var x = GL.parseNote(t); return x ? GL.noteNameAscii(x) : 'not read'; }
+    function pc(t) { var x = GL.parseChordName(t); return x ? GL.noteNameAscii(x.root) + ' ' + x.quality : 'not read'; }
+    check('Typed notes "F#", "bb", "B flat", "Fx", "e"', [pn('F#'), pn('bb'), pn('B flat'), pn('Fx'), pn('e')].join(' '), 'F# Bb Bb F## E');
+    check('Typed chords "Cm", "CM", "Bbmaj7", "G7", "Bm7b5", "Bdim"', [pc('Cm'), pc('CM'), pc('Bbmaj7'), pc('G7'), pc('Bm7b5'), pc('Bdim')].join(', '),
+      'C min, C maj, Bb maj7, G dom7, B m7b5, B dim');
+    check('Typed chord types "M", "m", "dim", "ii", "vii°", "V7", "viiø7"',
+      ['M', 'm', 'dim', 'ii', 'vii°', 'V7', 'viiø7'].map(GL.parseQuality).join(' '), 'maj min dim min dim dom7 m7b5');
+    check('Typed steps "W", "h", "x"', [GL.parseStep('W'), GL.parseStep('h'), GL.parseStep('x')].map(String).join(' '), '2 1 null');
 
     // Every one of the 147 choices (7 modes × 7 letters × 3 accidentals) must follow its step pattern,
     // and every awkward key must have an easier key to offer.
