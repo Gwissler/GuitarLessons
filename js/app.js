@@ -15,7 +15,7 @@
   // Shared state. "scale" stays empty until Generate is clicked.
   // tempo = beats per minute; notesPerBeat = 1, 2, 3 or 4; labels = 'name' or 'degree'.
   GL.state = { modeIndex: 0, letter: 0, acc: 0, wasGenerated: false, scale: null,
-               tempo: 80, notesPerBeat: 1, metronome: true, labels: 'name', timerMinutes: 20, sevenths: false };
+               tempo: 80, notesPerBeat: 1, metronome: true, labels: 'name', timerMinutes: 20, sevenths: false, testSevenths: false };
 
   // Load saved choices from this browser (if any).
   function loadState() {
@@ -31,6 +31,7 @@
       if (typeof saved.metronome === 'boolean') GL.state.metronome = saved.metronome;
       if (saved.labels === 'name' || saved.labels === 'degree') GL.state.labels = saved.labels;
       if (typeof saved.sevenths === 'boolean') GL.state.sevenths = saved.sevenths;
+      if (typeof saved.testSevenths === 'boolean') GL.state.testSevenths = saved.testSevenths;
       if (saved.timerMinutes >= 1 && saved.timerMinutes <= 120) GL.state.timerMinutes = saved.timerMinutes;
     } catch (e) { /* Saving is optional; ignore problems. */ }
   }
@@ -48,7 +49,8 @@
         metronome: GL.state.metronome,
         labels: GL.state.labels,
         timerMinutes: GL.state.timerMinutes,
-        sevenths: GL.state.sevenths
+        sevenths: GL.state.sevenths,
+        testSevenths: GL.state.testSevenths
       }));
     } catch (e) { /* Private browsing can block saving; that's fine. */ }
   };
@@ -58,7 +60,7 @@
     GL.Player.stop();
     GL.ScaleTab.render();
     GL.ChordTab.render();
-    GL.ComingSoonTabs.render();
+    GL.TestTab.render();
   };
 
   /* ---------------- Tabs ---------------- */
@@ -89,9 +91,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     loadState();
     setupTabs();
-    GL.ComingSoonTabs.render();
     GL.ScaleTab.init();
     GL.ChordTab.render();
+    GL.TestTab.render();
     GL.ChooseTab.init();
   });
 })();
