@@ -65,4 +65,4 @@ are in `PLAN.md`. Follow the plan and build one stage at a time.
   - amber only for friendly warnings.
 - **Stages:** the build is split into 5 stages (A–E), listed in `PLAN.md`.
 - **Theory check:** run the hand-worked key checks in `checks/theory-check.html`
-  after any change to `js/theory.js`, `js/fretboard.js` or `js/staff.js`.
+  after any change to `js/theory.js`, `js/fretboard.js`, `js/staff.js` or `js/positions.js`.

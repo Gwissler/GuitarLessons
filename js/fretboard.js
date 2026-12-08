@@ -79,7 +79,7 @@
   var LEFT = 30;       // room for string names
   var OPEN_W = 36;     // column for open-string notes, left of the nut
   var FRET_W = 58;     // width of each fret
-  var TOP = 24;
+  var TOP = 40;        // room above the strings for box labels
   var GAP = 30;        // distance between strings
   var MARKERS = [3, 5, 7, 9, 15, 17];
 
@@ -131,10 +131,10 @@
     this.regions.forEach(function (r) {
       var x1 = r.from === 0 ? LEFT : LEFT + OPEN_W + (r.from - 1) * FRET_W;
       var x2 = LEFT + OPEN_W + r.to * FRET_W;
-      el('rect', { x: x1, y: TOP - 16, width: x2 - x1, height: 5 * GAP + 32, rx: 8,
+      el('rect', { x: x1, y: TOP - 32, width: x2 - x1, height: 5 * GAP + 48, rx: 8,
         class: 'fb-region' + (r.className ? ' ' + r.className : '') }, svg);
       if (r.label) {
-        var t = el('text', { x: (x1 + x2) / 2, y: TOP - 5, class: 'fb-region-label' }, svg);
+        var t = el('text', { x: (x1 + x2) / 2, y: TOP - 18, class: 'fb-region-label' }, svg);
         t.textContent = r.label;
       }
     });
