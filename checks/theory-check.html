@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   theory-check.html — a self-check page for the music theory (js/theory.js),
-  the fretboard positions (js/fretboard.js) and the sheet-music pitches (js/staff.js).
+  the fretboard positions (js/fretboard.js) and the sheet-music pitches (js/staff.js) and the Tab 2 shapes (js/positions.js).
   Open it in a browser: it compares what the site works out against keys worked
   out by hand, and shows a green "OK" or a red "FAIL" for each one.
   It is not part of the lessons; it is for checking the maths after any change.
@@ -33,6 +33,7 @@
   <script>GL.state = { labels: 'name' };</script>
   <script src="../js/fretboard.js"></script>
   <script src="../js/staff.js"></script>
+  <script src="../js/positions.js"></script>
   <script>
     // Turn "F#" or "Bb" into the { letter, acc } form theory.js uses.
     var L = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
@@ -105,6 +106,20 @@
     check('Open high E string is written as E5 (top space)', GL.writtenStep(n('E'), 64), 37);
     check('B♯ (sounds like middle C) is written as B♯4', GL.writtenStep(n('B#'), 60), 34);
     check('C♭ (sounds like B3) is written as C♭5', GL.writtenStep(n('Cb'), 59), 35);
+
+    // Tab 2 shapes, C major (C Ionian), worked out by hand.
+    var cMaj = sc('C', 0);
+    check('C major: CAGED boxes in order (frets)', GL.cagedShapes(cMaj).map(function (b) { return b.letter + ' ' + b.from + '–' + b.to; }).join(', '),
+      'C 0–4, A 2–6, G 4–8, E 7–11, D 9–13');
+    check('C major: 7 positions start at frets', GL.scalePositions(cMaj).map(function (p) { return p.from; }).join(' '), '0 1 3 5 7 8 10');
+    check('C major position 1: 3 notes on each string', GL.scalePositions(cMaj)[0].notes.map(function (x) { return GL.noteNameAscii(x.note) + x.fret; }).join(' '),
+      'E0 F1 G3 A0 B2 C3 D0 E2 F3 G0 A2 B4 C1 D3 E5 F1 G3 A5');
+    check('G major: CAGED boxes in order (frets)', GL.cagedShapes(sc('G', 0)).map(function (b) { return b.letter + ' ' + b.from + '–' + b.to; }).join(', '),
+      'E 2–6, D 4–8, C 7–11, A 9–13, G 11–15');
+    check('A minor (A Aeolian): CAGED boxes in order (frets)', GL.cagedShapes(sc('A', 5)).map(function (b) { return b.letter + ' ' + b.from + '–' + b.to; }).join(', '),
+      'G 1–5, E 4–8, D 6–10, C 9–13, A 11–15');
+    check('A minor pentatonic, E box (5th-fret box)', GL.cagedShapes(sc('A', 5), GL.viewDegrees(5, 'pentatonic'))[1].notes.map(function (x) { return GL.noteNameAscii(x.note) + x.fret; }).join(' '),
+      'A5 C8 D5 E7 G5 A7 C5 D7 E5 G8 A5 C8');
 
     // Every one of the 147 choices (7 modes × 7 letters × 3 accidentals) must follow its step pattern,
     // and every awkward key must have an easier key to offer.
