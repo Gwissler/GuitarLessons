@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
   theory-check.html — a self-check page for the music theory (js/theory.js),
-  the fretboard positions (js/fretboard.js) and the sheet-music pitches (js/staff.js) and the Tab 2 shapes (js/positions.js).
+  the fretboard positions (js/fretboard.js) and the sheet-music pitches (js/staff.js) the Tab 2 shapes (js/positions.js)
+  and the Tab 3 chord shapes (js/chord-shapes.js).
   Open it in a browser: it compares what the site works out against keys worked
   out by hand, and shows a green "OK" or a red "FAIL" for each one.
   It is not part of the lessons; it is for checking the maths after any change.
@@ -34,6 +35,7 @@
   <script src="../js/fretboard.js"></script>
   <script src="../js/staff.js"></script>
   <script src="../js/positions.js"></script>
+  <script src="../js/chord-shapes.js"></script>
   <script>
     // Turn "F#" or "Bb" into the { letter, acc } form theory.js uses.
     var L = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
@@ -120,6 +122,33 @@
       'G 1–5, E 4–8, D 6–10, C 9–13, A 11–15');
     check('A minor pentatonic, E box (5th-fret box)', GL.cagedShapes(sc('A', 5), GL.viewDegrees(5, 'pentatonic'))[1].notes.map(function (x) { return GL.noteNameAscii(x.note) + x.fret; }).join(' '),
       'A5 C8 D5 E7 G5 A7 C5 D7 E5 G8 A5 C8');
+
+    // Tab 3 chord shapes, checked against standard chord books.
+    function shapes(list) { return list.map(function (x) { return x.frets.map(function (f) { return f === null ? 'x' : f; }).join(''); }); }
+    function has(list, frets) { return shapes(list).indexOf(frets) >= 0; }
+    var cTri = GL.scaleChords(cMaj, false), c7 = GL.scaleChords(cMaj, true);
+    check('Open C chord (x32010) is listed for C', has(GL.fullChordShapes(cTri[0]), 'x32010'), true);
+    check('Open Am chord (x02210) is listed for Am', has(GL.fullChordShapes(cTri[5]), 'x02210'), true);
+    check('Open Dm chord (xx0231) is listed for Dm', has(GL.fullChordShapes(cTri[1]), 'xx0231'), true);
+    check('F barre chord (133211) is listed for F', has(GL.fullChordShapes(cTri[3]), '133211'), true);
+    check('G7 barre (353433) is listed for G7', has(GL.fullChordShapes(c7[4]), '353433'), true);
+    check('Bm7♭5 (x2323x) is listed for Bm7♭5', has(GL.fullChordShapes(c7[6]), 'x2323x'), true);
+    check('Bdim (x2343x) is listed for Bdim', has(GL.fullChordShapes(cTri[6]), 'x2343x'), true);
+    check('G triad, strings 6-5-4 (320xxx), root position', has(GL.triadShapes(cTri[4], 0), '320xxx'), true);
+    check('C 1st inversion, strings 4-3-2 (xx201x): E at the bottom', has(GL.triadShapes(cTri[0], 1), 'xx201x'), true);
+    check('C 2nd inversion, strings 3-2-1 (xxx010): G at the bottom', has(GL.triadShapes(cTri[0], 2), 'xxx010'), true);
+    var allRight = true;
+    for (var mm = 0; mm < 7; mm++) for (var ll in L) for (var aa = -1; aa <= 1; aa++) {
+      var sc2 = GL.buildScale({ letter: L[ll], acc: aa }, mm);
+      if (sc2.hasDouble) continue;
+      [false, true].forEach(function (sev) {
+        GL.scaleChords(sc2, sev).forEach(function (ch) {
+          if (!GL.fullChordShapes(ch).length) allRight = false;
+          if (!sev && (!GL.triadShapes(ch, 0).length || !GL.triadShapes(ch, 1).length || !GL.triadShapes(ch, 2).length)) allRight = false;
+        });
+      });
+    }
+    check('Every chord in every key has full shapes, triads and both inversions', allRight, true);
 
     // Every one of the 147 choices (7 modes × 7 letters × 3 accidentals) must follow its step pattern,
     // and every awkward key must have an easier key to offer.
