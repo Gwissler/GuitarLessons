@@ -10,7 +10,7 @@ the 7 musical modes. It shows each scale:
 It also lets students play along with a metronome, learn the chords in the key,
 and test themselves.
 
-**Status:** being built in stages (Stage C: Tab 2 scale lessons). The full plan is in [PLAN.md](PLAN.md).
+**Status:** being built in stages (Stage D: Tab 3 chord lessons). The full plan is in [PLAN.md](PLAN.md).
 
 When it is finished, the site will be at
 `https://gwissler.github.io/GuitarLessons/`.

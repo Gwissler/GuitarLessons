@@ -293,3 +293,64 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--wood-light)
 /* Shaded boxes on the fretboard for Lesson 4 */
 .fb-region.faint { fill: rgba(176, 122, 79, 0.05); stroke-opacity: 0.45; }
 .fb-region.current { fill: rgba(232, 89, 12, 0.10); stroke: var(--root); }
+
+/* ================= Stage D: Tab 3 chord lessons ================= */
+
+.btn-small { padding: 6px 12px; font-size: 0.9rem; }
+
+/* Chord cards */
+.chord-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+.chord-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px;
+  display: flex; flex-direction: column;
+}
+.chord-card p { margin: 0; }
+.chord-numeral { font-size: 1.1rem; }
+.chord-name { font-size: 1.6rem; font-weight: 700; color: var(--wood-dark); line-height: 1.2; }
+.chord-type { margin-bottom: 6px !important; }
+.chord-notes td { padding: 4px 4px; font-size: 0.88rem; }
+.chord-notes td:last-child { white-space: nowrap; }
+.chord-btns { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }
+
+/* Progressions */
+.prog-group { color: var(--wood); margin: 18px 0 6px; font-size: 1rem; }
+.prog-row {
+  display: grid; grid-template-columns: minmax(160px, 240px) 1fr auto; gap: 8px 14px; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid var(--line);
+}
+.prog-name { font-weight: 600; font-size: 0.95rem; }
+.prog-chords { display: flex; flex-wrap: wrap; gap: 4px; }
+.prog-chord {
+  display: inline-flex; flex-direction: column; align-items: center; min-width: 3.2em;
+  padding: 3px 8px; border-radius: 6px; background: var(--wood-pale); font-weight: 700; font-size: 0.95rem;
+}
+.prog-chord .numeral { font-size: 0.75rem; font-weight: 700; }
+.prog-chord.active { background: var(--root); color: #fff; }
+.prog-chord.active .numeral { color: #fff; }
+
+/* Chord charts */
+.chart-group { color: var(--wood); margin: 20px 0 2px; font-size: 1rem; }
+.chart-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.chart-card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 8px 10px;
+  font: inherit; color: var(--text); width: 132px;
+}
+.chart-card:hover { border-color: var(--wood-light); background: #fffdf9; }
+.chart-card:focus-visible { outline: 2px solid var(--root); outline-offset: 2px; }
+.chart-cap { font-size: 0.78rem; text-align: center; line-height: 1.3; color: var(--muted); }
+.chart-cap strong { color: var(--text); }
+.chord-chart { width: 112px; height: auto; }
+.cc-nut { fill: #3a2a1e; }
+.cc-fret { stroke: #b9a896; stroke-width: 1.2; }
+.cc-string { stroke: #6f6258; stroke-width: 1.1; }
+.cc-top { font-size: 12px; text-anchor: middle; fill: var(--muted); }
+.cc-fretnum { font-size: 11px; fill: var(--wood); font-weight: 700; text-anchor: end; }
+.cc-dot circle { fill: var(--note); }
+.cc-dot.root circle { fill: var(--root); }
+.cc-dot text { fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle; }
+
+@media (max-width: 560px) {
+  .prog-row { grid-template-columns: 1fr auto; }
+  .prog-chords { grid-column: 1 / -1; grid-row: 2; }
+}

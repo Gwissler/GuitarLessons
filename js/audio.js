@@ -172,8 +172,10 @@
   var current = null;
 
   GL.Player = {
-    // seq: list of items with a "midi" pitch.
-    // hooks: { onStep(item, index), onDone() }
+    // seq: list of items with a "midi" pitch, or "midis" (several pitches) for a strummed chord.
+    // hooks: { onStep(item, index), onDone(), beatsPerItem }
+    //   beatsPerItem (optional): how many beats each item lasts, e.g. 2 for chords.
+    //   Without it, each item lasts one note (1 ÷ notes per beat).
     play: function (seq, hooks) {
       GL.Player.stop();
       if (!ensure() || !seq.length) return;
@@ -181,7 +183,7 @@
       var bpm = GL.state.tempo;
       var perBeat = GL.state.notesPerBeat;
       var beat = 60 / bpm;
-      var noteLen = beat / perBeat;
+      var noteLen = hooks.beatsPerItem ? beat * hooks.beatsPerItem : beat / perBeat;
       var useClick = GL.state.metronome;
       var countIn = useClick ? 4 : 0;
       var start = ctx.currentTime + 0.15;
@@ -192,14 +194,15 @@
 
       // Count-in clicks, then a click on every beat while the notes play.
       if (useClick) {
-        var beats = countIn + Math.ceil(seq.length / perBeat);
+        var beats = countIn + Math.ceil(seq.length * noteLen / beat);
         for (var b = 0; b < beats; b++) click(start + b * beat, b % 4 === 0);
       }
       // Each note: schedule its sound now, and a timer to light it up on screen.
       var ring = Math.max(0.35, Math.min(1.6, noteLen * 2.2));
       seq.forEach(function (item, i) {
         var t = first + i * noteLen;
-        pluck(item.midi, t, ring);
+        if (item.midis) GL.Sound.strum(item.midis, t);
+        else pluck(item.midi, t, ring);
         timers.push(setTimeout(function () {
           if (current === me && hooks.onStep) hooks.onStep(item, i);
         }, Math.max(0, (t - ctx.currentTime) * 1000)));
