@@ -1,0 +1,195 @@
+/*
+ * style.css — the look of the whole site.
+ * Lean and minimalist: a warm off-white page, white cards, warm wood tones
+ * for headers and headings, and orange for root notes.
+ * Amber is used only for friendly warnings.
+ */
+
+/* ---- Colours and sizes used everywhere ---- */
+:root {
+  --wood-dark: #4a2c17;    /* dark walnut: header background */
+  --wood: #7a4a26;         /* medium wood: headings, primary buttons */
+  --wood-light: #b07a4f;   /* light wood: accents and borders */
+  --wood-pale: #f3e9dd;    /* very pale wood: soft backgrounds */
+  --page: #fbf8f4;         /* warm off-white page */
+  --card: #ffffff;
+  --line: #e8ddd0;         /* thin borders */
+  --text: #2b231d;
+  --muted: #6f6258;
+  --root: #e8590c;         /* orange: root notes */
+  --note: #3d6a8a;         /* calm blue-gray: other scale notes */
+  --warn-bg: #fff4dc;      /* amber: warnings only */
+  --warn-line: #e0a526;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+h1, h2, h3 { line-height: 1.25; }
+h2 { color: var(--wood); font-size: 1.35rem; margin: 2.2rem 0 0.6rem; }
+h3 { color: var(--wood); font-size: 1.05rem; margin: 0 0 0.6rem; }
+
+/* ---- Header with a subtle wood-grain look ---- */
+.site-header {
+  color: #fdf6ee;
+  background:
+    repeating-linear-gradient(100deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 9px),
+    linear-gradient(135deg, var(--wood-dark), #6b4122 60%, #835231);
+  padding-top: 22px;
+}
+.site-header h1 { margin: 0; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.01em; }
+.tagline { margin: 4px 0 16px; opacity: 0.85; }
+
+/* ---- Tabs ---- */
+.tabs { display: flex; gap: 4px; overflow-x: auto; }
+.tab {
+  flex: 0 0 auto;
+  background: transparent;
+  color: #f1e3d3;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab:hover { background: rgba(255,255,255,0.08); }
+.tab[aria-selected="true"] { background: var(--page); color: var(--wood-dark); }
+.tab:focus-visible { outline: 2px solid var(--root); outline-offset: -2px; }
+.tab-num {
+  display: inline-block; width: 1.5em; height: 1.5em; line-height: 1.5em;
+  text-align: center; border-radius: 50%;
+  background: rgba(255,255,255,0.15); font-size: 0.8em; margin-right: 4px;
+}
+.tab[aria-selected="true"] .tab-num { background: var(--wood); color: #fff; }
+
+.panel { padding: 8px 0 48px; }
+.intro { color: var(--muted); max-width: 760px; margin-top: 0; }
+.step {
+  display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--wood-pale); color: var(--wood); border-radius: 4px; padding: 2px 8px;
+  vertical-align: middle; margin-right: 6px;
+}
+
+/* ---- Boxes (cards) ---- */
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.box p { margin: 0 0 0.6rem; }
+.box p:last-child { margin-bottom: 0; }
+.label { font-weight: 600; color: var(--text); }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* ---- Mode buttons ---- */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.mode-btn {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font: inherit;
+  cursor: pointer;
+  color: var(--text);
+}
+.mode-btn:hover { border-color: var(--wood-light); }
+.mode-btn[aria-checked="true"] { border: 2px solid var(--wood); background: var(--wood-pale); padding: 9px 11px; }
+.mode-btn:focus-visible { outline: 2px solid var(--root); outline-offset: 2px; }
+.mode-btn .mode-name { display: block; font-weight: 700; }
+.mode-btn .mode-aka { display: block; font-size: 0.82rem; color: var(--muted); }
+.mode-btn .tag { font-size: 0.66rem; }
+
+.tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.05em; border-radius: 4px; padding: 1px 6px; margin-top: 6px;
+  border: 1px solid var(--line); color: var(--muted); background: #fff;
+  white-space: nowrap;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* ---- Step chips: notes / numbers with W and H between them ---- */
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 10px; }
+.chip {
+  min-width: 2.4em; text-align: center; padding: 4px 8px; border-radius: 6px;
+  background: var(--wood-pale); font-weight: 600;
+}
+.chip.root { background: var(--root); color: #fff; }
+.gap { font-size: 0.8rem; font-weight: 700; color: var(--wood-light); padding: 0 2px; }
+.gap.half { color: var(--root); }
+
+/* ---- Tables ---- */
+table.simple { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+table.simple th, table.simple td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+table.simple th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.numeral { font-family: Georgia, "Times New Roman", serif; font-weight: 700; color: var(--wood); }
+
+/* ---- Key form ---- */
+.key-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+select, input[type="number"], input[type="text"] {
+  font: inherit; padding: 8px 10px; border: 1px solid #d6c8b8; border-radius: 8px;
+  background: #fff; color: var(--text); min-width: 130px;
+}
+select:focus-visible, input:focus-visible { outline: 2px solid var(--wood-light); outline-offset: 1px; }
+
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px;
+  padding: 9px 18px; border: 1px solid var(--wood); background: #fff; color: var(--wood);
+}
+.btn:hover { background: var(--wood-pale); }
+.btn-primary { background: var(--wood); color: #fff; }
+.btn-primary:hover { background: var(--wood-dark); }
+.btn:focus-visible { outline: 2px solid var(--root); outline-offset: 2px; }
+
+/* ---- Friendly warning (amber is used only for warnings) ---- */
+.note-warn {
+  margin-top: 16px; background: var(--warn-bg); border: 1px solid var(--warn-line);
+  border-left: 5px solid var(--warn-line); border-radius: var(--radius); padding: 14px 18px;
+}
+.note-warn p { margin: 0 0 10px; }
+.note-warn .btn { margin-right: 8px; }
+
+/* ---- Results ---- */
+.results { margin-top: 22px; }
+.results h2 { margin-top: 0; }
+.scale-title { font-size: 1.6rem; color: var(--wood-dark); margin: 0 0 4px; }
+.placeholder {
+  border: 2px dashed var(--line); border-radius: var(--radius); padding: 22px;
+  color: var(--muted); text-align: center; background: #fff;
+}
+
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; padding: 16px 0 28px; }
+
+/* ---- Phones ---- */
+@media (max-width: 560px) {
+  .site-header h1 { font-size: 1.3rem; }
+  .tab { padding: 9px 11px; font-size: 0.9rem; }
+  .key-form .btn { width: 100%; }
+  select { min-width: 0; }
+  .field { flex: 1 1 120px; }
+}

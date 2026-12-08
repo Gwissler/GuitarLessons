@@ -1,4 +1,4 @@
-# Guitar Lessons: Product Plan
+# Guitar Scale and Chord Lessons: Product Plan
 
 ## 1. Product brief
 
@@ -183,25 +183,20 @@ minutes with the timer, and can then pass the tests for that key.
 | **Saving on the device** | The browser's own small storage area remembers the last choices. | No accounts or servers needed. The trade-off is that choices don't follow the student to another device. |
 | **Small, well-commented files** | Each part (theory, sound, fretboard, staff, each tab) lives in its own file, with notes explaining what it does. | Easier to fix or change one part without breaking the others. |
 
-## 5. Build plan: small stages
+## 5. Build plan: 5 stages
 
-Each stage is built on its own branch and sent to the owner as a pull request (a
-proposed change to review and approve). Each stage ends with something the owner
-can open and check.
+The original 11 small steps are combined into 5 stages, so there are fewer
+reviews. Each stage is built on its own branch and sent to the owner as a pull
+request (a proposed change to review and approve). Each stage ends with
+something the owner can open and check.
 
 | Stage | What gets built | How the owner checks it |
 |---|---|---|
-| **0. Set up** | A README, this plan, an empty page with the 4 tabs, colours and fonts. Turn on GitHub Pages. | The site opens, and clicking each tab switches pages. |
-| **1. Theory engine** | The hidden "brain": builds the scale notes, steps, numbers and chords for any mode and key, including the friendly note for awkward keys. Checked against keys worked out by hand. | A short report listing several keys next to their hand-checked answers. |
-| **2. Tab 1 – Mode and key** | Mode buttons, description, formula and chord pattern boxes, key dropdowns, Generate / Regenerate, and the results box (scale name, notes, steps). | Pick D Dorian: the notes read D E F G A B C. Change to Eb Major and click Regenerate. |
-| **3. Fretboard and staff** | The fretboard drawing (Full / Triad / Pentatonic), the treble clef staff, and the "walk the scale" display on Tab 1. | The notes appear on the right frets, and the staff matches. |
-| **4. Sound and player** | The guitar-like sound, the metronome, and the tempo and notes-per-beat settings. "Walk the scale" can now play. | Press Play and hear the scale in time with the clicks at 60, 80 and 140 BPM. |
-| **5. Tab 2 – Timer and Lessons 1–2** | Practice timer, Lesson 1 (root notes) and Lesson 2 (7 positions with staff). | The timer counts down and chimes. Roots and positions are correct and play. |
-| **6. Tab 2 – Lessons 3–4** | The 5 CAGED shapes (Full or Pentatonic) and Connecting the boxes (up or down the neck). | Each shape plays, and the whole neck plays up and down. |
-| **7. Tab 3 – Chords** | Theory recap, 3-note / 7th switch, the 7 chord cards with Play, and the common progressions. | The chords for C Major read C Dm Em F G Am Bdim and sound right. |
-| **8. Tab 3 – Chord charts** | Full chords, triads and inversions for each chord, up to fret 15. Click a chart to hear it. | Spot-check a few charts against a chord book. |
-| **9. Tab 4 – Tests** | Tests 1–3, red marking, Try again / Next, the 7th-chord option, and the summary. | Take each test with some deliberate mistakes, and check the red boxes and the summary. |
-| **10. Polish** | Phone layout, saved choices, final checks in several browsers, and fixes. | Use it on your phone, and reload the page to see your choices remembered. |
+| **A. Set up and Tab 1** *(this stage)* | The page with its 4 tabs, colours and layout; the theory "brain" (scale notes, steps, numbers, chords and the friendly note for awkward keys), checked against keys worked out by hand; Tab 1's mode buttons, explanation boxes, key dropdowns, Generate / Regenerate and the results box. | Pick D Dorian: the notes read D E F G A B C. Try D♯ Ionian and see the friendly note offering E♭. |
+| **B. Fretboard, sheet music and sound** | The fretboard drawing (Full / Triad / Pentatonic), the treble-clef staff, the guitar-like sound, the metronome, the tempo and notes-per-beat settings, and "walk the scale" on Tab 1. | The notes appear on the right frets, the staff matches, and Play keeps time with the clicks. |
+| **C. Tab 2 – Scale lesson** | The practice timer and Lessons 1–4: root notes, the 7 scale positions, the 5 CAGED shapes (Full or Pentatonic), and connecting the boxes up and down the neck. | The timer counts down and chimes; each lesson shows the right notes and plays along. |
+| **D. Tab 3 – Chord lessons** | Theory recap, 3-note / 7th switch, the 7 chord cards with Play, common progressions, and chord charts (full chords, triads and inversions). | The chords for C Ionian read C Dm Em F G Am Bdim and sound right; spot-check charts against a chord book. |
+| **E. Tab 4 – Tests and polish** | Tests 1–3, red marking, Try again / Next, the 7th-chord option and the summary; then phone layout and final checks in several browsers. | Take each test with some deliberate mistakes, check the red boxes and the summary, and try it on your phone. |
 
 ## 6. Decisions made
 
@@ -224,4 +219,13 @@ can open and check.
 - **Where it lives:** the GuitarLessons repo. This plan, the README and the
   rules file were added directly to `main` to start the repo. Every later change
   goes through a pull request.
-- **Visibility:** the repo is public, so it can be hosted free on GitHub Pages.
+- **Name:** the site is called **Guitar Scale and Chord Lessons**.
+- **Look:** lean and minimalist:
+  - warm wood tones for the header and headings;
+  - a warm off-white page with white cards;
+  - orange for root notes;
+  - amber only for friendly warnings.
+- **Stages:** combined into 5 stages (A–E), so there are fewer reviews.
+- **Visibility:** the repo can stay private while it is being built. It must be
+  made public for free hosting on GitHub Pages; the owner will do this when
+  ready.

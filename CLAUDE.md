@@ -1,6 +1,6 @@
-# Guitar Lessons: rules for Claude
+# Guitar Scale and Chord Lessons: rules for Claude
 
-Guitar Lessons is a free website that teaches guitar scales and chord theory for
+Guitar Scale and Chord Lessons is a free website that teaches guitar scales and chord theory for
 any key in any of the 7 musical modes. The product plan, scope and build stages
 are in `PLAN.md`. Follow the plan and build one stage at a time.
 
@@ -58,3 +58,11 @@ are in `PLAN.md`. Follow the plan and build one stage at a time.
 - **Sheet music:** treble clef. Guitar music is written one octave higher than it
   sounds.
 - **Saving:** choices are saved only in the user's browser on their device.
+- **Look:** lean and minimalist:
+  - warm wood tones for the header and headings;
+  - a warm off-white page with white cards;
+  - orange for root notes;
+  - amber only for friendly warnings.
+- **Stages:** the build is split into 5 stages (A–E), listed in `PLAN.md`.
+- **Theory check:** run the hand-worked key checks in `checks/theory-check.html`
+  after any change to `js/theory.js`.
