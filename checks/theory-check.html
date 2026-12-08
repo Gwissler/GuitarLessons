@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
-  theory-check.html — a self-check page for the music-theory "brain" (js/theory.js).
+  theory-check.html — a self-check page for the music theory (js/theory.js),
+  the fretboard positions (js/fretboard.js) and the sheet-music pitches (js/staff.js).
   Open it in a browser: it compares what the site works out against keys worked
   out by hand, and shows a green "OK" or a red "FAIL" for each one.
   It is not part of the lessons; it is for checking the maths after any change.
@@ -21,7 +22,7 @@
   </style>
 </head>
 <body>
-  <h1>Theory check: the site's answers vs. keys worked out by hand</h1>
+  <h1>Theory check: the site's answers vs. answers worked out by hand</h1>
   <p id="summary"></p>
   <table>
     <thead><tr><th>Result</th><th>What is checked</th><th>Site's answer</th><th>Hand-worked answer</th></tr></thead>
@@ -29,6 +30,9 @@
   </table>
 
   <script src="../js/theory.js"></script>
+  <script>GL.state = { labels: 'name' };</script>
+  <script src="../js/fretboard.js"></script>
+  <script src="../js/staff.js"></script>
   <script>
     // Turn "F#" or "Bb" into the { letter, acc } form theory.js uses.
     var L = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
@@ -81,6 +85,26 @@
     check('F♯ Phrygian parent major', GL.noteNameAscii(GL.parentMajor(n('F#'), 2)), 'D');
     check('B♭ Lydian parent major', GL.noteNameAscii(GL.parentMajor(n('Bb'), 3)), 'F');
     check('E Locrian parent major', GL.noteNameAscii(GL.parentMajor(n('E'), 6)), 'F');
+
+    // Fretboard positions (standard tuning), worked out by counting frets by hand.
+    var dd = sc('D', 1);
+    function onString(i) {
+      return GL.fretNotes(dd, 0, 12).filter(function (x) { return x.string === i; })
+        .map(function (x) { return GL.noteNameAscii(x.note) + x.fret; }).join(' ');
+    }
+    check('D Dorian on the low E string (note + fret)', onString(0), 'E0 F1 G3 A5 B7 C8 D10 E12');
+    check('D Dorian on the B string (note + fret)', onString(4), 'B0 C1 D3 E5 F6 G8 A10 B12');
+    check('D Dorian root notes, frets 0–12', GL.fretNotes(dd, 0, 12, [0]).map(function (x) { return GL.TUNING[x.string].name + x.fret; }).join(' '), 'E10 A5 D0 D12 G7 B3 e10');
+    check('D Dorian pentatonic (minor pentatonic)', GL.viewDegrees(1, 'pentatonic').map(function (d) { return GL.noteNameAscii(dd.notes[d]); }).join(' '), 'D F G A C');
+    check('C Lydian pentatonic (major pentatonic)', GL.viewDegrees(3, 'pentatonic').map(function (d) { return GL.noteNameAscii(sc('C', 3).notes[d]); }).join(' '), 'C D E G A');
+    check('D Dorian triad', GL.viewDegrees(1, 'triad').map(function (d) { return GL.noteNameAscii(dd.notes[d]); }).join(' '), 'D F A');
+
+    // Sheet music: guitar is written one octave higher than it sounds.
+    // Letter steps counted from C0: E3 = 3×7+2 = 23, E5 = 37, B4 = 34, C5 = 35.
+    check('Open low E string is written as E3 (3 ledger lines below)', GL.writtenStep(n('E'), 40), 23);
+    check('Open high E string is written as E5 (top space)', GL.writtenStep(n('E'), 64), 37);
+    check('B♯ (sounds like middle C) is written as B♯4', GL.writtenStep(n('B#'), 60), 34);
+    check('C♭ (sounds like B3) is written as C♭5', GL.writtenStep(n('Cb'), 59), 35);
 
     // Every one of the 147 choices (7 modes × 7 letters × 3 accidentals) must follow its step pattern,
     // and every awkward key must have an easier key to offer.
