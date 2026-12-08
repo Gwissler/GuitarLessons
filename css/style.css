@@ -192,4 +192,70 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--wood-light)
   .key-form .btn { width: 100%; }
   select { min-width: 0; }
   .field { flex: 1 1 120px; }
+  .seg-title { width: 100%; }
+  .seg button { font-size: 0.85rem; padding: 5px 10px; }
 }
+
+/* ================= Stage B: fretboard, staff, settings ================= */
+
+/* Toolbars and on/off button groups */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 8px 0; }
+.seg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.seg-title { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-right: 4px; }
+.seg button {
+  font: inherit; font-size: 0.9rem; cursor: pointer; padding: 6px 12px;
+  background: #fff; color: var(--text); border: 1px solid #d6c8b8; border-radius: 999px;
+}
+.seg button[aria-pressed="true"] { background: var(--wood); border-color: var(--wood); color: #fff; position: relative; }
+.seg button:focus-visible { outline: 2px solid var(--root); outline-offset: 1px; position: relative; }
+
+/* Practice settings bar */
+.settings-bar {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px;
+  background: var(--wood-pale); border-radius: var(--radius); padding: 10px 14px; margin-top: 10px;
+}
+.settings-bar select { min-width: 0; padding: 6px 8px; }
+.field.inline span { font-size: 0.8rem; color: var(--muted); }
+.check { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; padding-bottom: 7px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--wood); }
+
+/* Fretboard */
+.fb-scroll, .staff-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.fretboard { width: 100%; height: auto; display: block; }
+.fb-wood { fill: #f6ecdf; }
+.fb-nut { fill: #3a2a1e; }
+.fb-fret { stroke: #b9a896; stroke-width: 2; }
+.fb-string { stroke: #8c7b6b; }
+.fb-marker { fill: #e2d2bf; }
+.fb-string-name { font-size: 13px; font-weight: 700; fill: var(--muted); }
+.fb-fret-num { font-size: 11px; fill: #a39282; text-anchor: middle; }
+.fb-fret-num.strong { fill: var(--wood); font-weight: 700; }
+.fb-region { fill: rgba(176, 122, 79, 0.14); stroke: var(--wood-light); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.fb-region-label { font-size: 12px; font-weight: 700; fill: var(--wood); text-anchor: middle; }
+.fb-note { cursor: pointer; }
+.fb-note circle { fill: var(--note); stroke: #fff; stroke-width: 2; }
+.fb-note.root circle { fill: var(--root); }
+.fb-note.dim { opacity: 0.35; }
+.fb-note text { fill: #fff; font-size: 11px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.fb-note text.long { font-size: 9px; }
+.fb-note:hover circle { stroke: var(--wood-dark); }
+.fb-note:focus { outline: none; }
+.fb-note:focus-visible circle { stroke: var(--root); stroke-width: 3; }
+.fb-note.active circle { stroke: #2b231d; stroke-width: 3; transform: scale(1.22); }
+.legend { margin-top: 4px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--note); vertical-align: -1px; margin: 0 4px 0 10px; }
+.dot.root { background: var(--root); margin-left: 0; }
+
+/* Treble-clef staff */
+.staff { display: block; height: 200px; }
+.staff-line, .staff-ledger { stroke: #5a4a3e; stroke-width: 1.1; }
+.staff-clef { font-family: "Noto Music", "Bravura", "Segoe UI Symbol", "Apple Symbols", serif; font-size: 42px; fill: #2b231d; }
+.staff-eight { font-family: Georgia, serif; font-size: 12px; fill: #2b231d; }
+.staff-head { fill: #2b231d; }
+.staff-acc { font-family: "Noto Music", "Segoe UI Symbol", "Apple Symbols", serif; font-size: 26px; fill: #2b231d; text-anchor: end; }
+.staff-name { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+.staff-note.root .staff-name { fill: var(--root); font-weight: 700; }
+.staff-note.active .staff-head, .staff-note.active .staff-acc { fill: var(--root); }
+.staff-note.active .staff-name { fill: var(--root); font-weight: 700; }
+.staff-note.active .staff-ledger { stroke: var(--root); }
+.now { min-height: 1.6em; margin: 6px 0; }

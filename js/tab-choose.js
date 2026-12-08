@@ -4,7 +4,8 @@
  * Step 1: the 7 mode buttons, and three boxes that explain the chosen mode
  *         (about the mode, its scale formula, its chord pattern).
  * Step 2: the Key Letter and Accidental dropdowns and the Generate button.
- * Then:   a results box with the scale name, its notes and the steps between them.
+ * Then:   a results box with the scale name, its notes and the steps between them,
+ *         plus the fretboard and "walk the scale" with sheet music (scale-walk.js).
  *
  * The theory itself (which notes, which chords) comes from theory.js.
  */
@@ -218,10 +219,10 @@
       '<h3 style="margin-top:18px">How the notes are separated, by scale degree</h3>' +
       '<table class="simple"><thead><tr><th>Degree</th><th>Note</th><th>Step to the next note</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table>' +
-      '<h3 style="margin-top:22px">On the fretboard and on sheet music</h3>' +
-      '<div class="placeholder">The fretboard (up to the 12th fret) and the treble-clef sheet music ' +
-      'are coming in the next stage.</div>' +
+      '<div id="scale-walk"></div>' +
       '</div>';
+    // The fretboard and "walk the scale" section (see scale-walk.js).
+    GL.ScaleWalk.render($('scale-walk'));
   }
 
   /* ---------------- Start-up ---------------- */
